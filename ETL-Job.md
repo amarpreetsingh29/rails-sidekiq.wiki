@@ -16,4 +16,4 @@ As clearly visible from above, each step holds vital importance in the entire pi
 There are few advantages of this approach:
 * It can be easily scaled to process CSV files of any size
 * Each job is isolated and is easily traceable.
-* This can be easily scaled depending on the infrastructure available(More on this later)
+* This can be easily scaled depending on the infrastructure available(More on this will be shared in a medium article)
