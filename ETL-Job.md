@@ -6,9 +6,9 @@ ETL processing in a RubyOnRails backend using Sidekiq. E -> T -> L is described 
 * Load - Persist the data into a database OR any other action(send webhooks etc.) as desired
 
 Let me explain this with how this is implemented in the current application. The process starts with Extract job and goes as below:
-- Extract job iterates over the CSV file line by line and schedules Transform job for each of the row
-- Transform job does the required transformation on the csv row values and schedules Load job
-- Load Job loads the row values into the database
+- ExtractJob iterates over the CSV file line by line and schedules Transform job for each of the row
+- TransformJob does the required transformation on the csv row values and schedules Load job
+- LoadJob loads the row values into the database
 
 
 As clearly visible from above, each step holds vital importance in the entire pipeline for processing a single record. The ideal approach in ETL processing, is that each job is scheduled to process exactly 1 record.
