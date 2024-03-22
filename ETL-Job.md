@@ -1,13 +1,15 @@
 Welcome to the rails-sidekiq wiki!
 
-ETL processing in a RubyOnRails backend using Sidekiq. E -> T -> L is described as below:
+**ETL processing in a RubyOnRails backend using Sidekiq. E -> T -> L is described as below:**
 * Extract - Extract the data from a data source(eg. CSV file etc)
 * Transform - Transform raw data into desired state (eg. Mapping raw values to internal values etc.)
 * Load - Persist the data into a database OR any other action(send webhooks etc.) as desired
 
-Let me explain this with how this is implemented in the current application. The process starts with Extract job and goes as below:
-- ExtractJob iterates over the CSV file line by line and schedules Transform job for each of the row
-- TransformJob does the required transformation on the csv row values and schedules LoadJob
+**Explanation of ETL process implemented in the current application.**
+
+The process starts with Extract job and goes as below:
+- ExtractJob iterates over the CSV file line by line and schedules TransformJob for each row
+- TransformJob does the required transformation on the CSV row values and schedules LoadJob per row
 - LoadJob persists the row values into the database
 
 
